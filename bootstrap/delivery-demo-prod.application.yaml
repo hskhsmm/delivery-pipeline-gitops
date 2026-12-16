@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: delivery-demo-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:hskhsmm/delivery-pipeline-gitops.git
+    targetRevision: main
+    path: apps/delivery-demo-prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: delivery-demo-prod
+  syncPolicy:
+    automated:
+      enabled: true
+    syncOptions:
+      - CreateNamespace=true
