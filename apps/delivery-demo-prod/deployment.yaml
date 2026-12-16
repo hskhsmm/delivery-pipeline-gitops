@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: delivery-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: delivery-demo
+  template:
+    metadata:
+      labels:
+        app: delivery-demo
+    spec:
+      containers:
+        - name: delivery-demo
+          image: docker.io/smini/delivery-pipeline-demo@sha256:ff2652c842c58fbd34c4f080372c343170807f486dd632e943c9cc481aa9a6d9
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              memory: 192Mi
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
