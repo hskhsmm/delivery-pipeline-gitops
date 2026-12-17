@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: delivery-demo
-          image: docker.io/smini/delivery-pipeline-demo@sha256:ff2652c842c58fbd34c4f080372c343170807f486dd632e943c9cc481aa9a6d9
+          image: docker.io/smini/delivery-pipeline-demo@sha256:f0baf01ab0ecf1a0b90ade50d2656c4aa50c2cda97a50ba219d6a83e195911d8
           ports:
             - name: http
               containerPort: 8080
